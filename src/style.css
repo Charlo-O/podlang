@@ -1,0 +1,97 @@
+:root {
+  /* Core Colors */
+  --c-primary: #F55300;
+  --c-primary-hover: #D64600;
+  --c-bg: #FFFAEB; /* Warm neutral background */
+  --c-bg-panel: #FFFFFF;
+  --c-text-main: #2C1A14; /* Deep espresso brown for contrast */
+  --c-text-muted: #7A6963;
+  --c-border: #E8DDCA;
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Fluid Typography Scale */
+  --text-xs: clamp(0.75rem, 0.71rem + 0.18vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.83rem + 0.24vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.26vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.38vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.11rem + 0.72vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.26vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.41rem + 2.32vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.51rem + 3.7vw, 3rem);
+  --text-5xl: clamp(3rem, 2.2rem + 4vw, 4.5rem);
+
+  /* Spacing */
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-fluid: clamp(2rem, 5vw, 6rem);
+
+  /* Animation Easing */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --transition-normal: 0.4s var(--ease-out-expo);
+  --transition-fast: 0.2s var(--ease-out-expo);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--c-text-main);
+  background-color: var(--c-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--c-text-main);
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--c-primary-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Base utility classes for animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpAnim 0.8s var(--ease-out-expo) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes fadeUpAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
